@@ -1,6 +1,6 @@
 # k-datafile-zarr
 
-K1926 · 分块数组存储 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1926 · 分块数组存储 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Zarr 二维分块数组元数据与块索引边界解析，计算分块网格数、线性块号与块字节大小，拒绝越界块坐标。
 
@@ -11,7 +11,7 @@ Zarr 二维分块数组元数据与块索引边界解析，计算分块网格数
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import datafile_zarr;`：
 
 ```sh
-k add kense-labs/k-datafile-zarr --version "^0.1.0"
+k add kense-labs/k-datafile-zarr --version "^0.1.1"
 k lock
 k audit
 ```
