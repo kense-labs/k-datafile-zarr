@@ -1,7 +1,7 @@
 namespace datafile_zarr;
 
 import std;
-import .internal.core;
+import .internal.datafile_zarr_core;
 
 struct ZarrChunk {
     ok:          bool = false,
@@ -20,8 +20,8 @@ fn read_chunk(shape_x: i64, shape_y: i64, chunk_x: i64, chunk_y: i64, elem_bytes
     if shape_x <= 0 || shape_y <= 0 || chunk_x <= 0 || chunk_y <= 0 || elem_bytes <= 0 {
         return ZarrChunk { ok: false, rc: 1, .. };
     }
-    let nx = core::ceil_div(shape_x, chunk_x);
-    let ny = core::ceil_div(shape_y, chunk_y);
+    let nx = datafile_zarr_core::ceil_div(shape_x, chunk_x);
+    let ny = datafile_zarr_core::ceil_div(shape_y, chunk_y);
     if cx < 0 || cy < 0 || cx >= nx || cy >= ny {
         return ZarrChunk { ok: false, rc: 2, .. };
     }

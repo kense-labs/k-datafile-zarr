@@ -1,4 +1,4 @@
-namespace core;
+namespace datafile_zarr_core;
 
 import std;
 
