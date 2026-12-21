@@ -10,13 +10,13 @@ struct ZarrChunk {
     chunk_bytes: i64  = 0,
 }
 
-fn zarr_diagnostic(rc: i64) -> const u8[:] {
+inline fn zarr_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_zarr_shape_or_dtype"; }
     return "chunk_coord_out_of_bounds";
 }
 
-fn read_chunk(shape_x: i64, shape_y: i64, chunk_x: i64, chunk_y: i64, elem_bytes: i64, cx: i64, cy: i64) -> ZarrChunk {
+inline fn read_chunk(shape_x: i64, shape_y: i64, chunk_x: i64, chunk_y: i64, elem_bytes: i64, cx: i64, cy: i64) -> ZarrChunk {
     if shape_x <= 0 || shape_y <= 0 || chunk_x <= 0 || chunk_y <= 0 || elem_bytes <= 0 {
         return ZarrChunk { ok: false, rc: 1, .. };
     }
